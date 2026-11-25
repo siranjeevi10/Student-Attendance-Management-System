@@ -76,6 +76,7 @@ Present Percentage = (Number of Students Present / Total Number of Students) × 
 
 ## 6. EXPECTED OUTPUT
 
+<img width="2076" height="2152" alt="oops 4" src="https://github.com/user-attachments/assets/8359790e-8ab1-4a6d-8743-62688cdfc9ef" />
 
 ## 7. APPLICATION FEATURES
 - User-friendly graphical interface.

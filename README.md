@@ -74,6 +74,139 @@ Present Percentage = (Number of Students Present / Total Number of Students) × 
 13. Repeat the process for other students.
 14. Stop.
 
+# PROGRAM
+
+
+package com.example.studentattendance;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.*;
+
+import java.util.ArrayList;
+
+public class MainActivity extends Activity {
+
+    EditText etRegNo, etName;
+    Button btnAdd;
+    TextView tvSummary;
+    LinearLayout studentContainer;
+
+    ArrayList<String> studentNames = new ArrayList<>();
+    ArrayList<Boolean> attendance = new ArrayList<>();
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        etRegNo = findViewById(R.id.etRegNo);
+        etName = findViewById(R.id.etName);
+        btnAdd = findViewById(R.id.btnAdd);
+        tvSummary = findViewById(R.id.tvSummary);
+        studentContainer = findViewById(R.id.studentContainer);
+
+        btnAdd.setOnClickListener(v -> addStudent());
+    }
+
+    void addStudent() {
+
+        String reg = etRegNo.getText().toString().trim();
+        String name = etName.getText().toString().trim();
+
+        if (reg.isEmpty() || name.isEmpty()) {
+            Toast.makeText(this,
+                    "Enter all student details",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (studentNames.contains(reg)) {
+            Toast.makeText(this,
+                    "Register number already exists",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        studentNames.add(reg);
+        attendance.add(false);
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(8, 12, 8, 12);
+
+        TextView student = new TextView(this);
+        student.setText(reg + " - " + name);
+        student.setTextSize(17);
+
+        LinearLayout buttons = new LinearLayout(this);
+
+        Button present = new Button(this);
+        present.setText("Present");
+
+        Button absent = new Button(this);
+        absent.setText("Absent");
+
+        buttons.addView(present,
+                new LinearLayout.LayoutParams(0,
+                        -2, 1));
+
+        buttons.addView(absent,
+                new LinearLayout.LayoutParams(0,
+                        -2, 1));
+
+        row.addView(student);
+        row.addView(buttons);
+
+        studentContainer.addView(row);
+
+        final int index = attendance.size() - 1;
+
+        present.setOnClickListener(v -> {
+            attendance.set(index, true);
+            updateSummary();
+            Toast.makeText(this, name + " Present",
+                    Toast.LENGTH_SHORT).show();
+        });
+
+        absent.setOnClickListener(v -> {
+            attendance.set(index, false);
+            updateSummary();
+            Toast.makeText(this, name + " Absent",
+                    Toast.LENGTH_SHORT).show();
+        });
+
+        etRegNo.setText("");
+        etName.setText("");
+
+        updateSummary();
+    }
+
+    void updateSummary() {
+
+        int total = attendance.size();
+        int present = 0;
+
+        for (boolean status : attendance) {
+            if (status) {
+                present++;
+            }
+        }
+
+        double percentage = total == 0 ? 0 :
+                (present * 100.0) / total;
+
+        tvSummary.setText(
+                "Total: " + total +
+                " | Present: " + present +
+                " | Attendance: " +
+                String.format("%.2f", percentage) + "%"
+        );
+    }
+}
+
+
 ## 6. EXPECTED OUTPUT
 
 <img width="2076" height="2152" alt="oops 4" src="https://github.com/user-attachments/assets/8359790e-8ab1-4a6d-8743-62688cdfc9ef" />

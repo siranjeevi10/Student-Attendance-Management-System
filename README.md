@@ -218,7 +218,7 @@ public class MainActivity extends Activity {
 - Display student attendance details.
 - Calculate present and absent counts.
 - Calculate attendance percentage automatically.
-- Support multiple student entries.
+- Support multiple student entries. 
 - Validate student information before adding records.
 
 ## 8. RESULT
